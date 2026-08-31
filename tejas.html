@@ -1,0 +1,644 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tejas | Gaming & Creative</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* WELCOME SCREEN */
+
+#welcome{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:
+    radial-gradient(circle at center,#191919 0%,#050505 65%);
+    transition:.8s;
+}
+
+#welcome.hide{
+    opacity:0;
+    visibility:hidden;
+}
+
+.welcome-box{
+    animation:intro 1s ease;
+}
+
+.welcome-box .mini{
+    color:#777;
+    letter-spacing:6px;
+    font-size:13px;
+    margin-bottom:20px;
+}
+
+.welcome-box h1{
+    font-size:clamp(45px,9vw,90px);
+    margin-bottom:35px;
+    background:linear-gradient(90deg,#fff,#777);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.continue{
+    border:none;
+    padding:16px 42px;
+    border-radius:50px;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+.continue:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 35px #555;
+}
+
+/* WEBSITE */
+
+#website{
+    display:none;
+}
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:100;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 7%;
+    background:rgba(5,5,5,.7);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid #1d1d1d;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    letter-spacing:3px;
+}
+
+nav a{
+    color:#888;
+    text-decoration:none;
+    margin-left:25px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:white;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:120px 20px 60px;
+    position:relative;
+    overflow:hidden;
+}
+
+.glow{
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:#555;
+    filter:blur(160px);
+    opacity:.15;
+    border-radius:50%;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:850px;
+}
+
+.hero small{
+    color:#777;
+    letter-spacing:5px;
+}
+
+.hero h1{
+    font-size:clamp(55px,11vw,120px);
+    line-height:.9;
+    margin:25px 0;
+}
+
+.hero h1 span{
+    color:#777;
+}
+
+.hero p{
+    color:#888;
+    max-width:600px;
+    margin:auto;
+    font-size:18px;
+    line-height:1.7;
+}
+
+.hero-btn{
+    display:inline-block;
+    margin-top:35px;
+    padding:14px 30px;
+    border:1px solid #444;
+    border-radius:40px;
+    text-decoration:none;
+    color:white;
+    transition:.3s;
+}
+
+.hero-btn:hover{
+    background:white;
+    color:black;
+}
+
+/* SECTIONS */
+
+section{
+    padding:100px 8%;
+}
+
+.title{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:50px;
+}
+
+.title span{
+    color:#666;
+}
+
+/* ABOUT */
+
+.about{
+    max-width:850px;
+    margin:auto;
+    text-align:center;
+}
+
+.about p{
+    color:#888;
+    font-size:18px;
+    line-height:1.9;
+}
+
+/* INFO CARDS */
+
+.cards{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    padding:32px;
+    min-height:210px;
+    border:1px solid #222;
+    border-radius:20px;
+    background:linear-gradient(145deg,#111,#070707);
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#555;
+    box-shadow:0 15px 45px rgba(0,0,0,.5);
+}
+
+.card .number{
+    color:#555;
+    margin-bottom:25px;
+}
+
+.card h3{
+    font-size:24px;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#777;
+    line-height:1.6;
+}
+
+/* GAMING */
+
+.gaming{
+    text-align:center;
+}
+
+.game-box{
+    max-width:850px;
+    margin:auto;
+    padding:45px;
+    border:1px solid #222;
+    border-radius:25px;
+    background:linear-gradient(145deg,#111,#070707);
+}
+
+.game-box h3{
+    font-size:32px;
+    margin-bottom:15px;
+}
+
+.game-box p{
+    color:#888;
+    line-height:1.8;
+}
+
+/* CONTACT */
+
+.contact{
+    text-align:center;
+}
+
+.contact-box{
+    max-width:650px;
+    margin:auto;
+    padding:45px 25px;
+    border:1px solid #222;
+    border-radius:25px;
+    background:#0b0b0b;
+}
+
+.contact-box p{
+    color:#777;
+    margin-bottom:25px;
+}
+
+.insta{
+    display:inline-block;
+    padding:15px 30px;
+    border-radius:40px;
+    background:white;
+    color:black;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.insta:hover{
+    transform:scale(1.06);
+    box-shadow:0 0 30px #555;
+}
+
+/* FINAL CONTINUE */
+
+.final{
+    text-align:center;
+}
+
+.final-btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:16px 40px;
+    border:1px solid #444;
+    border-radius:50px;
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.final-btn:hover{
+    background:white;
+    color:black;
+}
+
+/* FOOTER */
+
+footer{
+    padding:40px 20px;
+    text-align:center;
+    color:#555;
+    border-top:1px solid #171717;
+}
+
+footer strong{
+    color:#aaa;
+}
+
+@keyframes intro{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:600px){
+    nav{
+        padding:18px 5%;
+    }
+
+    nav a{
+        margin-left:10px;
+        font-size:12px;
+    }
+
+    section{
+        padding:80px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+
+<div id="welcome">
+
+    <div class="welcome-box">
+
+        <div class="mini">WELCOME TO MY WEBSITE</div>
+
+        <h1>Made by Tejas</h1>
+
+        <button class="continue" onclick="enterWebsite()">
+            Continue →
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN WEBSITE -->
+
+<div id="website">
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">TEJAS.</div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#gaming">Gaming</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="glow"></div>
+
+    <div class="hero-content">
+
+        <small>GAMER • CREATOR • EXPLORER</small>
+
+        <h1>
+            TEJAS<span>.</span>
+        </h1>
+
+        <p>
+            Welcome to my personal space on the internet.
+            Gaming, creativity, technology and new ideas —
+            everything in one place.
+        </p>
+
+        <a href="#about" class="hero-btn">
+            Explore ↓
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <h2 class="title">
+        About <span>Me</span>
+    </h2>
+
+    <div class="about">
+
+        <p>
+            Hey! I'm Tejas 👋
+            I'm a young gaming and technology enthusiast who
+            loves exploring games, computers and creative projects.
+            This website is my little corner of the internet.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- INTERESTS -->
+
+<section>
+
+    <h2 class="title">
+        My <span>Interests</span>
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="number">01</div>
+
+            <h3>🎮 Gaming</h3>
+
+            <p>
+                Gaming is one of my biggest interests,
+                especially competitive games.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="number">02</div>
+
+            <h3>💻 Technology</h3>
+
+            <p>
+                I enjoy learning about computers,
+                software and new technology.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="number">03</div>
+
+            <h3>🌐 Web Design</h3>
+
+            <p>
+                I like creating websites and experimenting
+                with HTML, CSS and JavaScript.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="number">04</div>
+
+            <h3>🔐 Cybersecurity</h3>
+
+            <p>
+                I'm interested in learning how cybersecurity
+                and ethical security testing work.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GAMING -->
+
+<section id="gaming" class="gaming">
+
+    <h2 class="title">
+        Gaming <span>Zone</span>
+    </h2>
+
+    <div class="game-box">
+
+        <h3>🔥 Free Fire</h3>
+
+        <p>
+            One of the games I enjoy playing.
+            I like competitive gameplay, experimenting with
+            settings and improving my skills.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+    <h2 class="title">
+        Contact <span>Me</span>
+    </h2>
+
+    <div class="contact-box">
+
+        <p>
+            Want to see more of my content?
+            Follow me on Instagram.
+        </p>
+
+        <a
+            class="insta"
+            href="https://www.instagram.com/z4.zyrex/"
+            target="_blank"
+        >
+            📸 @z4.zyrex
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section class="final">
+
+    <h2 class="title">
+        Keep <span>Exploring.</span>
+    </h2>
+
+    <p style="color:#777;">
+        Thanks for visiting my website ❤️
+    </p>
+
+    <a href="#home" class="final-btn">
+        Continue ↑
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 <strong>Tejas</strong> —
+    Made with HTML, CSS & JavaScript
+
+</footer>
+
+</div>
+
+
+<script>
+
+function enterWebsite(){
+
+    const welcome = document.getElementById("welcome");
+    const website = document.getElementById("website");
+
+    welcome.classList.add("hide");
+
+    setTimeout(function(){
+
+        welcome.style.display = "none";
+        website.style.display = "block";
+
+    },800);
+
+}
+
+</script>
+
+</body>
+</html>
+```
